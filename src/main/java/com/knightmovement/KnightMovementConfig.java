@@ -13,12 +13,24 @@ public interface KnightMovementConfig extends Config
 {
 	String GROUP = "knightindicators";
 
-	@Range(min = 0, max = 10)
+	@Alpha
+	@ConfigItem(
+			keyName = "tileFillColour",
+			name = "Fill colour",
+			description = "Fill colour for tiles",
+			position = 0
+	)
+	default Color tileFillColour()
+	{
+		return new Color(0, 0, 0, 75);
+	}
+
+	@Range(min = 0, max = 5)
 	@ConfigItem(
 			keyName = "tileBorderWidth",
 			name = "Border width",
 			description = "Width of the tile marker border",
-			position = 0
+			position = 1
 	)
 	default double tileBorderWidth()
 	{
@@ -27,24 +39,12 @@ public interface KnightMovementConfig extends Config
 
 	@Alpha
 	@ConfigItem(
-			keyName = "fillColor",
-			name = "Fill color",
-			description = "Fill color for tiles",
-			position = 1
-	)
-	default Color fillColor()
-	{
-		return new Color(0, 0, 0, 75);
-	}
-
-	@Alpha
-	@ConfigItem(
-			keyName = "perimeterColor",
-			name = "Perimeter color",
-			description = "Perimeter color for tiles",
+			keyName = "perimeterColour",
+			name = "Border colour",
+			description = "Border colour for tiles",
 			position = 2
 	)
-	default Color perimeterColor()
+	default Color tileBorderColour()
 	{
 		return Color.CYAN;
 	}
