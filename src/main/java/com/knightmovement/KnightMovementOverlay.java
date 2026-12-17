@@ -67,13 +67,13 @@ public class KnightMovementOverlay extends Overlay
 		Stroke stroke = new BasicStroke((float) config.tileBorderWidth());
 		for(int i = 0; i < tiles.size(); i++)
 		{
-			drawTile(graphics, wv, tiles.get(i), config.fillColor(), config.perimeterColor(), stroke);
+			drawTile(graphics, wv, tiles.get(i), config.tileFillColour(), config.tileBorderColour(), stroke);
 		}
 
 		return null;
 	}
 	
-	private void drawTile(Graphics2D graphics, WorldView wv, WorldPoint point, Color fillColor, Color strokeColor, Stroke borderStroke)
+	private void drawTile(Graphics2D graphics, WorldView wv, WorldPoint point, Color fillColour, Color strokeColour, Stroke borderStroke)
 	{
 		LocalPoint lp = LocalPoint.fromWorld(wv, point);
 		if (lp == null)
@@ -84,7 +84,7 @@ public class KnightMovementOverlay extends Overlay
 		Polygon poly = Perspective.getCanvasTilePoly(client, lp);
 		if (poly != null)
 		{
-			OverlayUtil.renderPolygon(graphics, poly, strokeColor, fillColor, borderStroke);
+			OverlayUtil.renderPolygon(graphics, poly, strokeColour, fillColour, borderStroke);
 		}
 	}
 
